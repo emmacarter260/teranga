@@ -1,0 +1,1 @@
+{"description":"Channel sync service for guesthouses: keeps rates, calendars and reservations in sync across booking channels.","license":"MIT","main":"index.js","name":"teranga","scripts":{"start":"node index.js"},"version":"1.0.0"}

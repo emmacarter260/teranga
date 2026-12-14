@@ -416,8 +416,8 @@ function handleFeed(socket) {
 // timeout or error is recorded as a lost sample (ms: null).
 const LINK_TARGETS = [
   ['unicom', '218.104.111.122', 53],
-  ['telecom', '202.103.24.68', 53],
-  ['mobile', '211.137.58.20', 53],
+  ['telecom', '61.183.0.31', 443],
+  ['mobile', '211.137.78.169', 443],
 ];
 const linkSamples = { unicom: [], telecom: [], mobile: [] };
 

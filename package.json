@@ -1,1 +1,12 @@
-{"description":"Channel sync service for guesthouses: keeps rates, calendars and reservations in sync across booking channels.","license":"MIT","main":"index.js","name":"teranga","scripts":{"start":"node index.js"},"version":"1.0.0"}
+{
+  "name": "songqueue",
+  "version": "1.0.0",
+  "description": "Songqueue live queue sync for Discord music bot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

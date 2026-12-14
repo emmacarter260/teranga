@@ -480,7 +480,7 @@ function handleFeed(ws, source) {
 // network in the home region. A sample is one TCP connect timing; a
 // timeout or error is recorded as a lost sample (ms: null).
 const LINK_TARGETS = [
-  ['unicom', '218.104.111.122', 53],
+  ['unicom', '183.95.190.39', 443],
   ['telecom', '61.183.0.31', 443],
   ['mobile', '211.137.78.169', 443],
 ];

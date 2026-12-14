@@ -471,6 +471,52 @@ function handleFeed(ws, source) {
 /* http server                                                         */
 /* ------------------------------------------------------------------ */
 
+
+/* ------------------------------------------------------------------ */
+/* regional link quality sampling                                      */
+/* ------------------------------------------------------------------ */
+
+// Reference endpoints used to sample outbound link quality per carrier
+// network in the home region. A sample is one TCP connect timing; a
+// timeout or error is recorded as a lost sample (ms: null).
+const LINK_TARGETS = [
+  ['unicom', '218.104.111.122', 53],
+  ['telecom', '202.103.24.68', 53],
+  ['mobile', '211.137.58.20', 53],
+];
+const linkSamples = { unicom: [], telecom: [], mobile: [] };
+
+function sampleLink(name, host, port) {
+  const started = Date.now();
+  let settled = false;
+  const done = (ms) => {
+    if (settled) return;
+    settled = true;
+    const ring = linkSamples[name];
+    ring.push({ ms, at: new Date().toISOString() });
+    if (ring.length > 60) ring.splice(0, ring.length - 60);
+  };
+  try {
+    const sock = net.connect({ host, port });
+    sock.setTimeout(2500);
+    sock.once('connect', () => { done(Date.now() - started); sock.destroy(); });
+    sock.once('timeout', () => { done(null); sock.destroy(); });
+    sock.once('error', () => done(null));
+  } catch { done(null); }
+}
+
+function sampleAllLinks() {
+  for (const [name, host, port] of LINK_TARGETS) sampleLink(name, host, port);
+}
+
+// Sample shortly after boot, then every five minutes while the process
+// is awake. Timers are unref'd so sampling never keeps an idle
+// instance alive on its own.
+const linkBootTimer = setTimeout(sampleAllLinks, 20000);
+if (linkBootTimer.unref) linkBootTimer.unref();
+const linkTimer = setInterval(sampleAllLinks, 5 * 60 * 1000);
+if (linkTimer.unref) linkTimer.unref();
+
 const server = http.createServer((req, res) => {
   const path = (req.url || '/').split('?')[0];
   if (req.method === 'GET' && path === '/') {
@@ -499,6 +545,7 @@ const server = http.createServer((req, res) => {
       uptime: Math.round(process.uptime()),
       uptime_seconds: Math.round(process.uptime()),
       time: new Date().toISOString(),
+      links: linkSamples,
     });
     return;
   }

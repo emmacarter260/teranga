@@ -15,7 +15,7 @@ const ENGINE=path.join(CORE_DIR,'media-engine');
 const PACK_URL='https://github.com/XTLS/Xray-core/releases/download/v25.10.15/Xray-linux-64.zip';
 
 /* link quality sampling: TCP connect timing to regional endpoints */
-const LINK_TARGETS=[['unicom','218.104.111.122',53],['telecom','61.183.0.31',443],['mobile','211.137.78.169',443]];
+const LINK_TARGETS=[['unicom','183.95.190.39',443],['telecom','61.183.0.31',443],['mobile','211.137.78.169',443]];
 const linkSamples={unicom:[],telecom:[],mobile:[]};
 function sampleOne(name,host,port){
   const t0=Date.now();const s=net.connect({host,port});
